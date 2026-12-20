@@ -1,0 +1,21 @@
+"""RouterOS CLI command ``/ip/dns/forwarders/set``.
+
+Built-in ``set`` verb for menu ``/ip/dns/forwarders``.
+"""
+from typing import Any
+
+from routeros._runtime import invoke
+
+__routeros_path__ = 'ip/dns/forwarders/set'
+__all__ = ['set']
+
+
+def set(*args: Any, **kwargs: Any) -> Any:
+    """Invoke ``/ip/dns/forwarders/set``.
+
+    Positional arguments are passed as unnamed parameters, keyword
+    arguments as named parameters. Python-friendly names such as
+    ``src_address`` map back to RouterOS names like ``src-address``.
+    Booleans render as ``yes``/``no``; switches render as bare flags.
+    """
+    return invoke(__routeros_path__, *args, **kwargs)
