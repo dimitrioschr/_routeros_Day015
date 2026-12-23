@@ -58,6 +58,37 @@ Keyword arguments are mapped back to RouterOS parameter names using the
 generated schema (`src_address` → `src-address`); booleans render as
 `yes`/`no` and switches as bare flags.
 
+### Command arguments
+
+Every command function exposes its CLI menu/command arguments as explicit
+keyword-only parameters whose default is `None`. Arguments left as `None` are
+omitted from the generated command, while supplied values are rendered:
+
+```python
+routeros.ip.address.add(address="192.168.88.2/24", interface="ether1")
+# -> /ip/address/add address=192.168.88.2/24 interface=ether1
+
+routeros.tool.ping(address="8.8.8.8")          # other arguments omitted
+# -> /tool/ping address=8.8.8.8
+```
+
+### Closures with preset arguments
+
+Use `.bind(...)` on any command to create a reusable closure that presets
+frequent arguments. Bound values can still be overridden per call, and further
+`.bind(...)` calls can chain more presets:
+
+```python
+ping_google = routeros.tool.ping.bind(address="8.8.8.8")
+ping_google(count=4)      # -> /tool/ping address=8.8.8.8 count=4
+routeros.tool.ping()      # unaffected
+
+routeros.ip.address.add.bind(interface="ether1")(
+    address="192.168.88.2/24"
+)
+# -> /ip/address/add address=192.168.88.2/24 interface=ether1
+```
+
 ## Regenerating
 
 ```powershell

@@ -2,20 +2,24 @@
 
 Built-in ``remove`` verb for menu ``/user/aaa``.
 """
-from typing import Any
+from typing import Any as _Any
 
-from routeros._runtime import invoke
+from routeros._runtime import command as _command, invoke as _invoke
 
 __routeros_path__ = 'user/aaa/remove'
 __all__ = ['remove']
 
 
-def remove(*args: Any, **kwargs: Any) -> Any:
+@_command(__routeros_path__)
+def remove(*args: _Any, use_radius: _Any = None, accounting: _Any = None, interim_update: _Any = None, default_group: _Any = None, exclude_groups: _Any = None, **kwargs: _Any) -> _Any:
     """Invoke ``/user/aaa/remove``.
 
     Positional arguments are passed as unnamed parameters, keyword
     arguments as named parameters. Python-friendly names such as
     ``src_address`` map back to RouterOS names like ``src-address``.
     Booleans render as ``yes``/``no``; switches render as bare flags.
+    Arguments left as ``None`` are omitted from the command.
+
+    Use ``func.bind(...)`` to create a closure with preset arguments.
     """
-    return invoke(__routeros_path__, *args, **kwargs)
+    return _invoke(__routeros_path__, *args, use_radius=use_radius, accounting=accounting, interim_update=interim_update, default_group=default_group, exclude_groups=exclude_groups, **kwargs)

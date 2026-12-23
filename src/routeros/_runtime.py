@@ -11,6 +11,13 @@ whole tree can be explored and tested without a live router::
 Python-friendly keyword names are mapped back to RouterOS names using the
 generated argument schema, for example ``src_address`` becomes ``src-address``
 and ``do_not_fragment=True`` becomes the bare switch ``do-not-fragment``.
+Arguments left as ``None`` are omitted from the rendered command entirely.
+
+Generated commands expose ``bind`` to create reusable closures with preset
+keyword arguments::
+
+    ping_google = routeros.tool.ping.bind(address="8.8.8.8")
+    ping_google(count=4)  # /tool/ping address=8.8.8.8 count=4
 
 To execute commands, register an executor callback that receives the CLI
 string and returns whatever your transport produces::
@@ -25,8 +32,10 @@ return the executor's result instead of a :class:`Command`.
 
 from __future__ import annotations
 
+import inspect
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
+from functools import partial, wraps
 from typing import Any
 
 Executor = Callable[[str], Any]
@@ -135,12 +144,16 @@ def _schema_lookup(full_path: str) -> tuple[dict[str, str], dict[str, str]]:
 def resolve(full_path: str, kwargs: Mapping[str, Any]) -> dict[str, Any]:
     """Map Python keyword names to RouterOS parameter names for ``full_path``.
 
-    Unknown names are passed through with underscores converted to dashes, so
-    arbitrary RouterOS parameters remain usable even when absent from the schema.
+    Values that are ``None`` are dropped so omitted arguments never appear in
+    the rendered command. Unknown names are passed through with underscores
+    converted to dashes, so arbitrary RouterOS parameters remain usable even
+    when absent from the schema.
     """
     mapping, _types = _schema_lookup(full_path.strip("/"))
     resolved: dict[str, Any] = {}
     for name, value in kwargs.items():
+        if value is None:
+            continue
         routeros_name = mapping.get(name)
         if routeros_name is None:
             routeros_name = name.replace("_", "-")
@@ -157,3 +170,58 @@ def invoke(full_path: str, *args: Any, **kwargs: Any) -> Any:
     if execute is not None:
         return execute(command.to_cli())
     return command
+
+
+def bind(func: Callable[..., Any], **preset: Any) -> Callable[..., Any]:
+    """Return a closure that invokes ``func`` with preset keyword arguments.
+
+    Preset values that are ``None`` are ignored. Bound values are merged into
+    every call and may be overridden by passing the same keyword again. The
+    closure's signature hides the keyword-only parameters that were bound, so
+    introspection shows only the remaining arguments. The returned callable
+    also exposes ``bind`` for chaining more presets.
+    """
+    bound_values = {name: value for name, value in preset.items() if value is not None}
+
+    @wraps(func)
+    def bound(*args: Any, **kwargs: Any) -> Any:
+        merged = dict(bound_values)
+        merged.update(kwargs)
+        return func(*args, **merged)
+
+    try:
+        signature = inspect.signature(func)
+    except (TypeError, ValueError):
+        pass
+    else:
+        parameters = [
+            parameter
+            for name, parameter in signature.parameters.items()
+            if not (
+                name in bound_values
+                and parameter.kind is inspect.Parameter.KEYWORD_ONLY
+            )
+        ]
+        bound.__signature__ = signature.replace(parameters=parameters)
+
+    bound.__routeros_preset__ = dict(bound_values)
+    bound.bind = partial(bind, bound)
+    return bound
+
+
+def command(
+    path: str | None = None,
+) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
+    """Decorator that marks a generated command function.
+
+    The function keeps its original signature and gets ``__routeros_path__``
+    metadata plus a ``bind`` helper bound to the function itself.
+    """
+
+    def decorator(func: Callable[..., Any]) -> Callable[..., Any]:
+        if path is not None:
+            func.__routeros_path__ = path
+        func.bind = partial(bind, func)
+        return func
+
+    return decorator

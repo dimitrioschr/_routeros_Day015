@@ -2,20 +2,24 @@
 
 Built-in ``add`` verb for menu ``/routing/bgp/session``.
 """
-from typing import Any
+from typing import Any as _Any
 
-from routeros._runtime import invoke
+from routeros._runtime import command as _command, invoke as _invoke
 
 __routeros_path__ = 'routing/bgp/session/add'
 __all__ = ['add']
 
 
-def add(*args: Any, **kwargs: Any) -> Any:
+@_command(__routeros_path__)
+def add(*args: _Any, name: _Any = None, instance: _Any = None, remote_address: _Any = None, remote_port: _Any = None, remote_as: _Any = None, remote_id: _Any = None, remote_refused_cap_opt: _Any = None, remote_capabilities: _Any = None, remote_afi: _Any = None, remote_hold_time: _Any = None, remote_messages: _Any = None, remote_bytes: _Any = None, remote_gr_restart: _Any = None, remote_gr_time: _Any = None, remote_gr_afi: _Any = None, remote_gr_afi_fwp: _Any = None, remote_eor: _Any = None, remote_role: _Any = None, local_role: _Any = None, local_address: _Any = None, local_port: _Any = None, local_as: _Any = None, local_id: _Any = None, local_cluster_id: _Any = None, local_capabilities: _Any = None, local_afi: _Any = None, local_messages: _Any = None, local_bytes: _Any = None, local_eor: _Any = None, output_affinity: _Any = None, output_procid: _Any = None, output_filter_select: _Any = None, output_filter_chain: _Any = None, output_network: _Any = None, output_add_path: _Any = None, output_remove_private_as: _Any = None, output_default_originate: _Any = None, output_default_prepend: _Any = None, output_no_client_to_client_reflection: _Any = None, output_no_early_cut: _Any = None, output_keep_sent_attributes: _Any = None, output_last_notification: _Any = None, input_affinity: _Any = None, input_procid: _Any = None, input_filter: _Any = None, input_allow_as: _Any = None, input_as_override: _Any = None, input_ignore_as_path_len: _Any = None, input_limit_process_routes: _Any = None, input_add_path: _Any = None, input_last_notification: _Any = None, vrf: _Any = None, ibgp: _Any = None, ebgp: _Any = None, limit_exceeded: _Any = None, stopped: _Any = None, routing_table: _Any = None, nexthop_choice: _Any = None, cisco_vpls_nlri_len_fmt: _Any = None, multihop: _Any = None, hold_time: _Any = None, keepalive_time: _Any = None, use_bfd: _Any = None, uptime: _Any = None, last_started: _Any = None, last_stopped: _Any = None, save_to: _Any = None, prefix_count: _Any = None, keepalive_timer: _Any = None, restart_timer: _Any = None, **kwargs: _Any) -> _Any:
     """Invoke ``/routing/bgp/session/add``.
 
     Positional arguments are passed as unnamed parameters, keyword
     arguments as named parameters. Python-friendly names such as
     ``src_address`` map back to RouterOS names like ``src-address``.
     Booleans render as ``yes``/``no``; switches render as bare flags.
+    Arguments left as ``None`` are omitted from the command.
+
+    Use ``func.bind(...)`` to create a closure with preset arguments.
     """
-    return invoke(__routeros_path__, *args, **kwargs)
+    return _invoke(__routeros_path__, *args, name=name, instance=instance, remote_address=remote_address, remote_port=remote_port, remote_as=remote_as, remote_id=remote_id, remote_refused_cap_opt=remote_refused_cap_opt, remote_capabilities=remote_capabilities, remote_afi=remote_afi, remote_hold_time=remote_hold_time, remote_messages=remote_messages, remote_bytes=remote_bytes, remote_gr_restart=remote_gr_restart, remote_gr_time=remote_gr_time, remote_gr_afi=remote_gr_afi, remote_gr_afi_fwp=remote_gr_afi_fwp, remote_eor=remote_eor, remote_role=remote_role, local_role=local_role, local_address=local_address, local_port=local_port, local_as=local_as, local_id=local_id, local_cluster_id=local_cluster_id, local_capabilities=local_capabilities, local_afi=local_afi, local_messages=local_messages, local_bytes=local_bytes, local_eor=local_eor, output_affinity=output_affinity, output_procid=output_procid, output_filter_select=output_filter_select, output_filter_chain=output_filter_chain, output_network=output_network, output_add_path=output_add_path, output_remove_private_as=output_remove_private_as, output_default_originate=output_default_originate, output_default_prepend=output_default_prepend, output_no_client_to_client_reflection=output_no_client_to_client_reflection, output_no_early_cut=output_no_early_cut, output_keep_sent_attributes=output_keep_sent_attributes, output_last_notification=output_last_notification, input_affinity=input_affinity, input_procid=input_procid, input_filter=input_filter, input_allow_as=input_allow_as, input_as_override=input_as_override, input_ignore_as_path_len=input_ignore_as_path_len, input_limit_process_routes=input_limit_process_routes, input_add_path=input_add_path, input_last_notification=input_last_notification, vrf=vrf, ibgp=ibgp, ebgp=ebgp, limit_exceeded=limit_exceeded, stopped=stopped, routing_table=routing_table, nexthop_choice=nexthop_choice, cisco_vpls_nlri_len_fmt=cisco_vpls_nlri_len_fmt, multihop=multihop, hold_time=hold_time, keepalive_time=keepalive_time, use_bfd=use_bfd, uptime=uptime, last_started=last_started, last_stopped=last_stopped, save_to=save_to, prefix_count=prefix_count, keepalive_timer=keepalive_timer, restart_timer=restart_timer, **kwargs)

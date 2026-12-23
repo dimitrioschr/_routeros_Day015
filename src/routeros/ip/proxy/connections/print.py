@@ -2,20 +2,24 @@
 
 Built-in ``print`` verb for menu ``/ip/proxy/connections``.
 """
-from typing import Any
+from typing import Any as _Any
 
-from routeros._runtime import invoke
+from routeros._runtime import command as _command, invoke as _invoke
 
 __routeros_path__ = 'ip/proxy/connections/print'
 __all__ = ['print']
 
 
-def print(*args: Any, **kwargs: Any) -> Any:
+@_command(__routeros_path__)
+def print(*args: _Any, src_address: _Any = None, dst_address: _Any = None, last_protocol: _Any = None, state: _Any = None, tx_bytes: _Any = None, rx_bytes: _Any = None, **kwargs: _Any) -> _Any:
     """Invoke ``/ip/proxy/connections/print``.
 
     Positional arguments are passed as unnamed parameters, keyword
     arguments as named parameters. Python-friendly names such as
     ``src_address`` map back to RouterOS names like ``src-address``.
     Booleans render as ``yes``/``no``; switches render as bare flags.
+    Arguments left as ``None`` are omitted from the command.
+
+    Use ``func.bind(...)`` to create a closure with preset arguments.
     """
-    return invoke(__routeros_path__, *args, **kwargs)
+    return _invoke(__routeros_path__, *args, src_address=src_address, dst_address=dst_address, last_protocol=last_protocol, state=state, tx_bytes=tx_bytes, rx_bytes=rx_bytes, **kwargs)

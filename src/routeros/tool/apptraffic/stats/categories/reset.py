@@ -2,20 +2,24 @@
 
 Built-in ``reset`` verb for menu ``/tool/apptraffic/stats/categories``.
 """
-from typing import Any
+from typing import Any as _Any
 
-from routeros._runtime import invoke
+from routeros._runtime import command as _command, invoke as _invoke
 
 __routeros_path__ = 'tool/apptraffic/stats/categories/reset'
 __all__ = ['reset']
 
 
-def reset(*args: Any, **kwargs: Any) -> Any:
+@_command(__routeros_path__)
+def reset(*args: _Any, category: _Any = None, bytes_out: _Any = None, percent_out: _Any = None, bytes_in: _Any = None, percent_in: _Any = None, bytes_out_minute: _Any = None, percent_out_minute: _Any = None, bytes_in_minute: _Any = None, percent_in_minute: _Any = None, bytes_out_ten_minute: _Any = None, percent_out_ten_minute: _Any = None, bytes_in_ten_minute: _Any = None, percent_in_ten_minute: _Any = None, bytes_out_hour: _Any = None, percent_out_hour: _Any = None, bytes_in_hour: _Any = None, percent_in_hour: _Any = None, bytes_out_day: _Any = None, percent_out_day: _Any = None, bytes_in_day: _Any = None, percent_in_day: _Any = None, bytes_out_week: _Any = None, percent_out_week: _Any = None, bytes_in_week: _Any = None, percent_in_week: _Any = None, **kwargs: _Any) -> _Any:
     """Invoke ``/tool/apptraffic/stats/categories/reset``.
 
     Positional arguments are passed as unnamed parameters, keyword
     arguments as named parameters. Python-friendly names such as
     ``src_address`` map back to RouterOS names like ``src-address``.
     Booleans render as ``yes``/``no``; switches render as bare flags.
+    Arguments left as ``None`` are omitted from the command.
+
+    Use ``func.bind(...)`` to create a closure with preset arguments.
     """
-    return invoke(__routeros_path__, *args, **kwargs)
+    return _invoke(__routeros_path__, *args, category=category, bytes_out=bytes_out, percent_out=percent_out, bytes_in=bytes_in, percent_in=percent_in, bytes_out_minute=bytes_out_minute, percent_out_minute=percent_out_minute, bytes_in_minute=bytes_in_minute, percent_in_minute=percent_in_minute, bytes_out_ten_minute=bytes_out_ten_minute, percent_out_ten_minute=percent_out_ten_minute, bytes_in_ten_minute=bytes_in_ten_minute, percent_in_ten_minute=percent_in_ten_minute, bytes_out_hour=bytes_out_hour, percent_out_hour=percent_out_hour, bytes_in_hour=bytes_in_hour, percent_in_hour=percent_in_hour, bytes_out_day=bytes_out_day, percent_out_day=percent_out_day, bytes_in_day=bytes_in_day, percent_in_day=percent_in_day, bytes_out_week=bytes_out_week, percent_out_week=percent_out_week, bytes_in_week=bytes_in_week, percent_in_week=percent_in_week, **kwargs)

@@ -2,20 +2,24 @@
 
 Built-in ``print`` verb for menu ``/caps-man/remote-cap``.
 """
-from typing import Any
+from typing import Any as _Any
 
-from routeros._runtime import invoke
+from routeros._runtime import command as _command, invoke as _invoke
 
 __routeros_path__ = 'caps-man/remote-cap/print'
 __all__ = ['print']
 
 
-def print(*args: Any, **kwargs: Any) -> Any:
+@_command(__routeros_path__)
+def print(*args: _Any, state: _Any = None, name: _Any = None, radios: _Any = None, address: _Any = None, board: _Any = None, serial: _Any = None, base_mac: _Any = None, version: _Any = None, identity: _Any = None, **kwargs: _Any) -> _Any:
     """Invoke ``/caps-man/remote-cap/print``.
 
     Positional arguments are passed as unnamed parameters, keyword
     arguments as named parameters. Python-friendly names such as
     ``src_address`` map back to RouterOS names like ``src-address``.
     Booleans render as ``yes``/``no``; switches render as bare flags.
+    Arguments left as ``None`` are omitted from the command.
+
+    Use ``func.bind(...)`` to create a closure with preset arguments.
     """
-    return invoke(__routeros_path__, *args, **kwargs)
+    return _invoke(__routeros_path__, *args, state=state, name=name, radios=radios, address=address, board=board, serial=serial, base_mac=base_mac, version=version, identity=identity, **kwargs)

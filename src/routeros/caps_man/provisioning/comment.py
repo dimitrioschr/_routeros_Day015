@@ -2,20 +2,24 @@
 
 Built-in ``comment`` verb for menu ``/caps-man/provisioning``.
 """
-from typing import Any
+from typing import Any as _Any
 
-from routeros._runtime import invoke
+from routeros._runtime import command as _command, invoke as _invoke
 
 __routeros_path__ = 'caps-man/provisioning/comment'
 __all__ = ['comment']
 
 
-def comment(*args: Any, **kwargs: Any) -> Any:
+@_command(__routeros_path__)
+def comment(*args: _Any, radio_mac: _Any = None, hw_supported_modes: _Any = None, identity_regexp: _Any = None, common_name_regexp: _Any = None, ip_address_ranges: _Any = None, action: _Any = None, master_configuration: _Any = None, slave_configurations: _Any = None, name_format: _Any = None, name_prefix: _Any = None, **kwargs: _Any) -> _Any:
     """Invoke ``/caps-man/provisioning/comment``.
 
     Positional arguments are passed as unnamed parameters, keyword
     arguments as named parameters. Python-friendly names such as
     ``src_address`` map back to RouterOS names like ``src-address``.
     Booleans render as ``yes``/``no``; switches render as bare flags.
+    Arguments left as ``None`` are omitted from the command.
+
+    Use ``func.bind(...)`` to create a closure with preset arguments.
     """
-    return invoke(__routeros_path__, *args, **kwargs)
+    return _invoke(__routeros_path__, *args, radio_mac=radio_mac, hw_supported_modes=hw_supported_modes, identity_regexp=identity_regexp, common_name_regexp=common_name_regexp, ip_address_ranges=ip_address_ranges, action=action, master_configuration=master_configuration, slave_configurations=slave_configurations, name_format=name_format, name_prefix=name_prefix, **kwargs)

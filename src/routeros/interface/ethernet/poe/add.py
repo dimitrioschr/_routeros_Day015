@@ -2,20 +2,24 @@
 
 Built-in ``add`` verb for menu ``/interface/ethernet/poe``.
 """
-from typing import Any
+from typing import Any as _Any
 
-from routeros._runtime import invoke
+from routeros._runtime import command as _command, invoke as _invoke
 
 __routeros_path__ = 'interface/ethernet/poe/add'
 __all__ = ['add']
 
 
-def add(*args: Any, **kwargs: Any) -> Any:
+@_command(__routeros_path__)
+def add(*args: _Any, name: _Any = None, poe_out: _Any = None, poe_voltage: _Any = None, poe_priority: _Any = None, power_cycle_ping_enabled: _Any = None, power_cycle_ping_address: _Any = None, power_cycle_ping_timeout: _Any = None, power_cycle_interval: _Any = None, port_type: _Any = None, **kwargs: _Any) -> _Any:
     """Invoke ``/interface/ethernet/poe/add``.
 
     Positional arguments are passed as unnamed parameters, keyword
     arguments as named parameters. Python-friendly names such as
     ``src_address`` map back to RouterOS names like ``src-address``.
     Booleans render as ``yes``/``no``; switches render as bare flags.
+    Arguments left as ``None`` are omitted from the command.
+
+    Use ``func.bind(...)`` to create a closure with preset arguments.
     """
-    return invoke(__routeros_path__, *args, **kwargs)
+    return _invoke(__routeros_path__, *args, name=name, poe_out=poe_out, poe_voltage=poe_voltage, poe_priority=poe_priority, power_cycle_ping_enabled=power_cycle_ping_enabled, power_cycle_ping_address=power_cycle_ping_address, power_cycle_ping_timeout=power_cycle_ping_timeout, power_cycle_interval=power_cycle_interval, port_type=port_type, **kwargs)

@@ -2,20 +2,24 @@
 
 RouterOS command reference for /interface/wireless/monitor.
 """
-from typing import Any
+from typing import Any as _Any
 
-from routeros._runtime import invoke
+from routeros._runtime import command as _command, invoke as _invoke
 
 __routeros_path__ = 'interface/wireless/monitor'
 __all__ = ['monitor']
 
 
-def monitor(*args: Any, **kwargs: Any) -> Any:
+@_command(__routeros_path__)
+def monitor(*args: _Any, status: _Any = None, status_reason: _Any = None, channel: _Any = None, wireless_protocol: _Any = None, nstreme_status: _Any = None, tx_rate: _Any = None, rx_rate: _Any = None, ssid: _Any = None, bssid: _Any = None, radio_name: _Any = None, signal_strength: _Any = None, signal_strength_ch0: _Any = None, signal_strength_ch1: _Any = None, signal_strength_ch2: _Any = None, signal_strength_ch3: _Any = None, tx_signal_strength: _Any = None, tx_signal_strength_ch0: _Any = None, tx_signal_strength_ch1: _Any = None, tx_signal_strength_ch2: _Any = None, tx_signal_strength_ch3: _Any = None, noise_floor: _Any = None, signal_to_noise: _Any = None, tx_ccq: _Any = None, rx_ccq: _Any = None, p_throughput: _Any = None, overall_tx_ccq: _Any = None, registered_clients: _Any = None, authenticated_clients: _Any = None, current_ack_timeout: _Any = None, current_distance: _Any = None, wds_link: _Any = None, bridge: _Any = None, nstreme: _Any = None, polling: _Any = None, csma_disabled: _Any = None, framing_mode: _Any = None, framing_limit: _Any = None, framing_current_size: _Any = None, routeros_version: _Any = None, last_ip: _Any = None, _802_1x_port_enabled: _Any = None, authentication_type: _Any = None, encryption: _Any = None, group_encryption: _Any = None, management_protection: _Any = None, compression: _Any = None, wmm_enabled: _Any = None, nv2_sync_state: _Any = None, nv2_sync_master: _Any = None, nv2_sync_distance: _Any = None, nv2_sync_period_size: _Any = None, nv2_sync_downlink_ratio: _Any = None, current_tx_powers: _Any = None, current_ofdm_errors: _Any = None, current_cck_errors: _Any = None, _1s_frames: _Any = None, _1s_compressed_frames: _Any = None, _1s_bytes: _Any = None, _1s_length_of_orig: _Any = None, total_frames: _Any = None, total_compressed_frames: _Any = None, total_bytes: _Any = None, total_length_of_orig: _Any = None, notify_external_fdb: _Any = None, cloned_mac_address: _Any = None, searching_for_address_to_clone: _Any = None, **kwargs: _Any) -> _Any:
     """Invoke ``/interface/wireless/monitor``.
 
     Positional arguments are passed as unnamed parameters, keyword
     arguments as named parameters. Python-friendly names such as
     ``src_address`` map back to RouterOS names like ``src-address``.
     Booleans render as ``yes``/``no``; switches render as bare flags.
+    Arguments left as ``None`` are omitted from the command.
+
+    Use ``func.bind(...)`` to create a closure with preset arguments.
     """
-    return invoke(__routeros_path__, *args, **kwargs)
+    return _invoke(__routeros_path__, *args, status=status, status_reason=status_reason, channel=channel, wireless_protocol=wireless_protocol, nstreme_status=nstreme_status, tx_rate=tx_rate, rx_rate=rx_rate, ssid=ssid, bssid=bssid, radio_name=radio_name, signal_strength=signal_strength, signal_strength_ch0=signal_strength_ch0, signal_strength_ch1=signal_strength_ch1, signal_strength_ch2=signal_strength_ch2, signal_strength_ch3=signal_strength_ch3, tx_signal_strength=tx_signal_strength, tx_signal_strength_ch0=tx_signal_strength_ch0, tx_signal_strength_ch1=tx_signal_strength_ch1, tx_signal_strength_ch2=tx_signal_strength_ch2, tx_signal_strength_ch3=tx_signal_strength_ch3, noise_floor=noise_floor, signal_to_noise=signal_to_noise, tx_ccq=tx_ccq, rx_ccq=rx_ccq, p_throughput=p_throughput, overall_tx_ccq=overall_tx_ccq, registered_clients=registered_clients, authenticated_clients=authenticated_clients, current_ack_timeout=current_ack_timeout, current_distance=current_distance, wds_link=wds_link, bridge=bridge, nstreme=nstreme, polling=polling, csma_disabled=csma_disabled, framing_mode=framing_mode, framing_limit=framing_limit, framing_current_size=framing_current_size, routeros_version=routeros_version, last_ip=last_ip, _802_1x_port_enabled=_802_1x_port_enabled, authentication_type=authentication_type, encryption=encryption, group_encryption=group_encryption, management_protection=management_protection, compression=compression, wmm_enabled=wmm_enabled, nv2_sync_state=nv2_sync_state, nv2_sync_master=nv2_sync_master, nv2_sync_distance=nv2_sync_distance, nv2_sync_period_size=nv2_sync_period_size, nv2_sync_downlink_ratio=nv2_sync_downlink_ratio, current_tx_powers=current_tx_powers, current_ofdm_errors=current_ofdm_errors, current_cck_errors=current_cck_errors, _1s_frames=_1s_frames, _1s_compressed_frames=_1s_compressed_frames, _1s_bytes=_1s_bytes, _1s_length_of_orig=_1s_length_of_orig, total_frames=total_frames, total_compressed_frames=total_compressed_frames, total_bytes=total_bytes, total_length_of_orig=total_length_of_orig, notify_external_fdb=notify_external_fdb, cloned_mac_address=cloned_mac_address, searching_for_address_to_clone=searching_for_address_to_clone, **kwargs)

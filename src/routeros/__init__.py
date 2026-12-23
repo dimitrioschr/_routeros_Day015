@@ -13,14 +13,16 @@ import importlib as _importlib
 
 from ._runtime import (
     Command,
+    bind,
     clear_executor,
+    command,
     get_executor,
     invoke,
     resolve,
     set_executor,
 )
 
-__all__ = ['Command', 'add', 'app', 'beep', 'blink', 'caps_man', 'certificate', 'clear_executor', 'cmr', 'comment', 'console', 'container', 'disable', 'disk', 'dude', 'edit', 'enable', 'environment', 'export', 'file', 'find', 'get', 'get_executor', 'import_', 'interface', 'invoke', 'iot', 'ip', 'ipv6', 'lcd', 'log', 'move', 'mpls', 'openflow', 'partitions', 'password', 'port', 'ppp', 'print', 'queue', 'quit', 'radius', 'redo', 'remove', 'reset', 'resolve', 'root', 'routing', 'safe_mode', 'set', 'set_executor', 'snmp', 'special_login', 'system', 'task', 'tool', 'tr069_client', 'undo', 'user', 'user_manager', 'zerotier']
+__all__ = ['Command', 'add', 'app', 'beep', 'bind', 'blink', 'caps_man', 'certificate', 'clear_executor', 'cmr', 'command', 'comment', 'console', 'container', 'disable', 'disk', 'dude', 'edit', 'enable', 'environment', 'export', 'file', 'find', 'get', 'get_executor', 'import_', 'interface', 'invoke', 'iot', 'ip', 'ipv6', 'lcd', 'log', 'move', 'mpls', 'openflow', 'partitions', 'password', 'port', 'ppp', 'print', 'queue', 'quit', 'radius', 'redo', 'remove', 'reset', 'resolve', 'root', 'routing', 'safe_mode', 'set', 'set_executor', 'snmp', 'special_login', 'system', 'task', 'tool', 'tr069_client', 'undo', 'user', 'user_manager', 'zerotier']
 __routeros_path__ = ''
 
 _GENERATED = frozenset(['add', 'app', 'beep', 'blink', 'caps_man', 'certificate', 'cmr', 'comment', 'console', 'container', 'disable', 'disk', 'dude', 'edit', 'enable', 'environment', 'export', 'file', 'find', 'get', 'import_', 'interface', 'iot', 'ip', 'ipv6', 'lcd', 'log', 'move', 'mpls', 'openflow', 'partitions', 'password', 'port', 'ppp', 'print', 'queue', 'quit', 'radius', 'redo', 'remove', 'reset', 'root', 'routing', 'safe_mode', 'set', 'snmp', 'special_login', 'system', 'task', 'tool', 'tr069_client', 'undo', 'user', 'user_manager', 'zerotier'])

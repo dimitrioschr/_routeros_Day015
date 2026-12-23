@@ -2,20 +2,24 @@
 
 Built-in ``comment`` verb for menu ``/caps-man/actual-interface-configuration``.
 """
-from typing import Any
+from typing import Any as _Any
 
-from routeros._runtime import invoke
+from routeros._runtime import command as _command, invoke as _invoke
 
 __routeros_path__ = 'caps-man/actual-interface-configuration/comment'
 __all__ = ['comment']
 
 
-def comment(*args: Any, **kwargs: Any) -> Any:
+@_command(__routeros_path__)
+def comment(*args: _Any, name: _Any = None, mac_address: _Any = None, arp_timeout: _Any = None, disable_running_check: _Any = None, radio_mac: _Any = None, master_interface: _Any = None, configuration_mode: _Any = None, configuration_ssid: _Any = None, configuration_hide_ssid: _Any = None, configuration_max_sta_count: _Any = None, configuration_multicast_helper: _Any = None, configuration_tx_chains: _Any = None, configuration_rx_chains: _Any = None, configuration_guard_interval: _Any = None, configuration_country: _Any = None, configuration_installation: _Any = None, configuration_load_balancing_group: _Any = None, configuration_distance: _Any = None, configuration_hw_retries: _Any = None, configuration_hw_protection_mode: _Any = None, configuration_hw_protection_threshold: _Any = None, configuration_frame_lifetime: _Any = None, configuration_disconnect_timeout: _Any = None, configuration_keepalive_frames: _Any = None, security_authentication_types: _Any = None, security_encryption: _Any = None, security_group_encryption: _Any = None, security_group_key_update: _Any = None, security_passphrase: _Any = None, security_eap_methods: _Any = None, security_eap_radius_accounting: _Any = None, security_tls_mode: _Any = None, security_tls_certificate: _Any = None, security_disable_pmkid: _Any = None, mtu: _Any = None, l2mtu: _Any = None, arp: _Any = None, client_to_client_forwarding: _Any = None, bridge: _Any = None, bridge_cost: _Any = None, bridge_horizon: _Any = None, openflow_switch: _Any = None, local_forwarding: _Any = None, vlan_mode: _Any = None, vlan_id: _Any = None, interface_list: _Any = None, channel_frequency: _Any = None, channel_secondary_frequency: _Any = None, channel_control_channel_width: _Any = None, channel_band: _Any = None, channel_extension_channel: _Any = None, channel_tx_power: _Any = None, channel_save_selected: _Any = None, channel_reselect_interval: _Any = None, channel_skip_dfs_channels: _Any = None, **kwargs: _Any) -> _Any:
     """Invoke ``/caps-man/actual-interface-configuration/comment``.
 
     Positional arguments are passed as unnamed parameters, keyword
     arguments as named parameters. Python-friendly names such as
     ``src_address`` map back to RouterOS names like ``src-address``.
     Booleans render as ``yes``/``no``; switches render as bare flags.
+    Arguments left as ``None`` are omitted from the command.
+
+    Use ``func.bind(...)`` to create a closure with preset arguments.
     """
-    return invoke(__routeros_path__, *args, **kwargs)
+    return _invoke(__routeros_path__, *args, name=name, mac_address=mac_address, arp_timeout=arp_timeout, disable_running_check=disable_running_check, radio_mac=radio_mac, master_interface=master_interface, configuration_mode=configuration_mode, configuration_ssid=configuration_ssid, configuration_hide_ssid=configuration_hide_ssid, configuration_max_sta_count=configuration_max_sta_count, configuration_multicast_helper=configuration_multicast_helper, configuration_tx_chains=configuration_tx_chains, configuration_rx_chains=configuration_rx_chains, configuration_guard_interval=configuration_guard_interval, configuration_country=configuration_country, configuration_installation=configuration_installation, configuration_load_balancing_group=configuration_load_balancing_group, configuration_distance=configuration_distance, configuration_hw_retries=configuration_hw_retries, configuration_hw_protection_mode=configuration_hw_protection_mode, configuration_hw_protection_threshold=configuration_hw_protection_threshold, configuration_frame_lifetime=configuration_frame_lifetime, configuration_disconnect_timeout=configuration_disconnect_timeout, configuration_keepalive_frames=configuration_keepalive_frames, security_authentication_types=security_authentication_types, security_encryption=security_encryption, security_group_encryption=security_group_encryption, security_group_key_update=security_group_key_update, security_passphrase=security_passphrase, security_eap_methods=security_eap_methods, security_eap_radius_accounting=security_eap_radius_accounting, security_tls_mode=security_tls_mode, security_tls_certificate=security_tls_certificate, security_disable_pmkid=security_disable_pmkid, mtu=mtu, l2mtu=l2mtu, arp=arp, client_to_client_forwarding=client_to_client_forwarding, bridge=bridge, bridge_cost=bridge_cost, bridge_horizon=bridge_horizon, openflow_switch=openflow_switch, local_forwarding=local_forwarding, vlan_mode=vlan_mode, vlan_id=vlan_id, interface_list=interface_list, channel_frequency=channel_frequency, channel_secondary_frequency=channel_secondary_frequency, channel_control_channel_width=channel_control_channel_width, channel_band=channel_band, channel_extension_channel=channel_extension_channel, channel_tx_power=channel_tx_power, channel_save_selected=channel_save_selected, channel_reselect_interval=channel_reselect_interval, channel_skip_dfs_channels=channel_skip_dfs_channels, **kwargs)

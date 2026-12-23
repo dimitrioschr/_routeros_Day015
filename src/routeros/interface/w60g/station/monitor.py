@@ -2,20 +2,24 @@
 
 RouterOS command reference for /interface/w60g/station/monitor.
 """
-from typing import Any
+from typing import Any as _Any
 
-from routeros._runtime import invoke
+from routeros._runtime import command as _command, invoke as _invoke
 
 __routeros_path__ = 'interface/w60g/station/monitor'
 __all__ = ['monitor']
 
 
-def monitor(*args: Any, **kwargs: Any) -> Any:
+@_command(__routeros_path__)
+def monitor(*args: _Any, connected: _Any = None, remote: _Any = None, tx_mode: _Any = None, tx_mcs: _Any = None, tx_phy_rate: _Any = None, signal: _Any = None, rssi: _Any = None, tx_sector: _Any = None, tx_sector_info: _Any = None, distance: _Any = None, **kwargs: _Any) -> _Any:
     """Invoke ``/interface/w60g/station/monitor``.
 
     Positional arguments are passed as unnamed parameters, keyword
     arguments as named parameters. Python-friendly names such as
     ``src_address`` map back to RouterOS names like ``src-address``.
     Booleans render as ``yes``/``no``; switches render as bare flags.
+    Arguments left as ``None`` are omitted from the command.
+
+    Use ``func.bind(...)`` to create a closure with preset arguments.
     """
-    return invoke(__routeros_path__, *args, **kwargs)
+    return _invoke(__routeros_path__, *args, connected=connected, remote=remote, tx_mode=tx_mode, tx_mcs=tx_mcs, tx_phy_rate=tx_phy_rate, signal=signal, rssi=rssi, tx_sector=tx_sector, tx_sector_info=tx_sector_info, distance=distance, **kwargs)

@@ -2,20 +2,24 @@
 
 Built-in ``set`` verb for menu ``/ipv6/nd/settings``.
 """
-from typing import Any
+from typing import Any as _Any
 
-from routeros._runtime import invoke
+from routeros._runtime import command as _command, invoke as _invoke
 
 __routeros_path__ = 'ipv6/nd/settings/set'
 __all__ = ['set']
 
 
-def set(*args: Any, **kwargs: Any) -> Any:
+@_command(__routeros_path__)
+def set(*args: _Any, router_advertisement_route_distance: _Any = None, router_advertisement_ignored_options: _Any = None, **kwargs: _Any) -> _Any:
     """Invoke ``/ipv6/nd/settings/set``.
 
     Positional arguments are passed as unnamed parameters, keyword
     arguments as named parameters. Python-friendly names such as
     ``src_address`` map back to RouterOS names like ``src-address``.
     Booleans render as ``yes``/``no``; switches render as bare flags.
+    Arguments left as ``None`` are omitted from the command.
+
+    Use ``func.bind(...)`` to create a closure with preset arguments.
     """
-    return invoke(__routeros_path__, *args, **kwargs)
+    return _invoke(__routeros_path__, *args, router_advertisement_route_distance=router_advertisement_route_distance, router_advertisement_ignored_options=router_advertisement_ignored_options, **kwargs)

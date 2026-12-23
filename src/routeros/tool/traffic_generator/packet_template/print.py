@@ -2,20 +2,24 @@
 
 Built-in ``print`` verb for menu ``/tool/traffic-generator/packet-template``.
 """
-from typing import Any
+from typing import Any as _Any
 
-from routeros._runtime import invoke
+from routeros._runtime import command as _command, invoke as _invoke
 
 __routeros_path__ = 'tool/traffic-generator/packet-template/print'
 __all__ = ['print']
 
 
-def print(*args: Any, **kwargs: Any) -> Any:
+@_command(__routeros_path__)
+def print(*args: _Any, name: _Any = None, header_stack: _Any = None, port: _Any = None, interface: _Any = None, mac_src: _Any = None, mac_dst: _Any = None, mac_protocol: _Any = None, vlan_priority: _Any = None, vlan_id: _Any = None, vlan_protocol: _Any = None, ip_dscp: _Any = None, ip_id: _Any = None, ip_frag_off: _Any = None, ip_ttl: _Any = None, ip_src: _Any = None, ip_dst: _Any = None, ip_protocol: _Any = None, ip_gateway: _Any = None, udp_src_port: _Any = None, udp_dst_port: _Any = None, udp_checksum: _Any = None, raw_header: _Any = None, ipv6_src: _Any = None, ipv6_dst: _Any = None, ipv6_next_header: _Any = None, ipv6_gateway: _Any = None, ipv6_traffic_class: _Any = None, ipv6_flow_label: _Any = None, ipv6_hop_limit: _Any = None, tcp_src_port: _Any = None, tcp_dst_port: _Any = None, tcp_syn: _Any = None, tcp_ack: _Any = None, tcp_data_offset: _Any = None, tcp_flags: _Any = None, tcp_window_size: _Any = None, tcp_urgent_pointer: _Any = None, data: _Any = None, data_byte: _Any = None, random_byte_offsets_and_masks: _Any = None, random_ranges: _Any = None, special_footer: _Any = None, compute_checksum_from_offset: _Any = None, assumed_port: _Any = None, assumed_interface: _Any = None, assumed_mac_src: _Any = None, assumed_mac_dst: _Any = None, assumed_mac_protocol: _Any = None, assumed_vlan_priority: _Any = None, assumed_vlan_id: _Any = None, assumed_vlan_protocol: _Any = None, assumed_ip_dscp: _Any = None, assumed_ip_id: _Any = None, assumed_ip_frag_off: _Any = None, assumed_ip_ttl: _Any = None, assumed_ip_src: _Any = None, assumed_ip_dst: _Any = None, assumed_ip_protocol: _Any = None, assumed_udp_src_port: _Any = None, assumed_udp_dst_port: _Any = None, assumed_udp_checksum: _Any = None, assumed_raw_header: _Any = None, assumed_ipv6_src: _Any = None, assumed_ipv6_dst: _Any = None, assumed_ipv6_next_header: _Any = None, assumed_ipv6_traffic_class: _Any = None, assumed_ipv6_flow_label: _Any = None, assumed_ipv6_hop_limit: _Any = None, assumed_tcp_src_port: _Any = None, assumed_tcp_dst_port: _Any = None, assumed_tcp_syn: _Any = None, assumed_tcp_ack: _Any = None, assumed_tcp_data_offset: _Any = None, assumed_tcp_flags: _Any = None, assumed_tcp_window_size: _Any = None, assumed_tcp_urgent_pointer: _Any = None, **kwargs: _Any) -> _Any:
     """Invoke ``/tool/traffic-generator/packet-template/print``.
 
     Positional arguments are passed as unnamed parameters, keyword
     arguments as named parameters. Python-friendly names such as
     ``src_address`` map back to RouterOS names like ``src-address``.
     Booleans render as ``yes``/``no``; switches render as bare flags.
+    Arguments left as ``None`` are omitted from the command.
+
+    Use ``func.bind(...)`` to create a closure with preset arguments.
     """
-    return invoke(__routeros_path__, *args, **kwargs)
+    return _invoke(__routeros_path__, *args, name=name, header_stack=header_stack, port=port, interface=interface, mac_src=mac_src, mac_dst=mac_dst, mac_protocol=mac_protocol, vlan_priority=vlan_priority, vlan_id=vlan_id, vlan_protocol=vlan_protocol, ip_dscp=ip_dscp, ip_id=ip_id, ip_frag_off=ip_frag_off, ip_ttl=ip_ttl, ip_src=ip_src, ip_dst=ip_dst, ip_protocol=ip_protocol, ip_gateway=ip_gateway, udp_src_port=udp_src_port, udp_dst_port=udp_dst_port, udp_checksum=udp_checksum, raw_header=raw_header, ipv6_src=ipv6_src, ipv6_dst=ipv6_dst, ipv6_next_header=ipv6_next_header, ipv6_gateway=ipv6_gateway, ipv6_traffic_class=ipv6_traffic_class, ipv6_flow_label=ipv6_flow_label, ipv6_hop_limit=ipv6_hop_limit, tcp_src_port=tcp_src_port, tcp_dst_port=tcp_dst_port, tcp_syn=tcp_syn, tcp_ack=tcp_ack, tcp_data_offset=tcp_data_offset, tcp_flags=tcp_flags, tcp_window_size=tcp_window_size, tcp_urgent_pointer=tcp_urgent_pointer, data=data, data_byte=data_byte, random_byte_offsets_and_masks=random_byte_offsets_and_masks, random_ranges=random_ranges, special_footer=special_footer, compute_checksum_from_offset=compute_checksum_from_offset, assumed_port=assumed_port, assumed_interface=assumed_interface, assumed_mac_src=assumed_mac_src, assumed_mac_dst=assumed_mac_dst, assumed_mac_protocol=assumed_mac_protocol, assumed_vlan_priority=assumed_vlan_priority, assumed_vlan_id=assumed_vlan_id, assumed_vlan_protocol=assumed_vlan_protocol, assumed_ip_dscp=assumed_ip_dscp, assumed_ip_id=assumed_ip_id, assumed_ip_frag_off=assumed_ip_frag_off, assumed_ip_ttl=assumed_ip_ttl, assumed_ip_src=assumed_ip_src, assumed_ip_dst=assumed_ip_dst, assumed_ip_protocol=assumed_ip_protocol, assumed_udp_src_port=assumed_udp_src_port, assumed_udp_dst_port=assumed_udp_dst_port, assumed_udp_checksum=assumed_udp_checksum, assumed_raw_header=assumed_raw_header, assumed_ipv6_src=assumed_ipv6_src, assumed_ipv6_dst=assumed_ipv6_dst, assumed_ipv6_next_header=assumed_ipv6_next_header, assumed_ipv6_traffic_class=assumed_ipv6_traffic_class, assumed_ipv6_flow_label=assumed_ipv6_flow_label, assumed_ipv6_hop_limit=assumed_ipv6_hop_limit, assumed_tcp_src_port=assumed_tcp_src_port, assumed_tcp_dst_port=assumed_tcp_dst_port, assumed_tcp_syn=assumed_tcp_syn, assumed_tcp_ack=assumed_tcp_ack, assumed_tcp_data_offset=assumed_tcp_data_offset, assumed_tcp_flags=assumed_tcp_flags, assumed_tcp_window_size=assumed_tcp_window_size, assumed_tcp_urgent_pointer=assumed_tcp_urgent_pointer, **kwargs)

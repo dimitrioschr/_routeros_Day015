@@ -2,20 +2,24 @@
 
 Built-in ``comment`` verb for menu ``/caps-man/configuration``.
 """
-from typing import Any
+from typing import Any as _Any
 
-from routeros._runtime import invoke
+from routeros._runtime import command as _command, invoke as _invoke
 
 __routeros_path__ = 'caps-man/configuration/comment'
 __all__ = ['comment']
 
 
-def comment(*args: Any, **kwargs: Any) -> Any:
+@_command(__routeros_path__)
+def comment(*args: _Any, name: _Any = None, security: _Any = None, datapath: _Any = None, channel: _Any = None, rates: _Any = None, mode: _Any = None, ssid: _Any = None, hide_ssid: _Any = None, max_sta_count: _Any = None, multicast_helper: _Any = None, tx_chains: _Any = None, rx_chains: _Any = None, guard_interval: _Any = None, country: _Any = None, installation: _Any = None, load_balancing_group: _Any = None, distance: _Any = None, hw_retries: _Any = None, hw_protection_mode: _Any = None, hw_protection_threshold: _Any = None, frame_lifetime: _Any = None, disconnect_timeout: _Any = None, keepalive_frames: _Any = None, security_authentication_types: _Any = None, security_encryption: _Any = None, security_group_encryption: _Any = None, security_group_key_update: _Any = None, security_passphrase: _Any = None, security_eap_methods: _Any = None, security_eap_radius_accounting: _Any = None, security_tls_mode: _Any = None, security_tls_certificate: _Any = None, security_disable_pmkid: _Any = None, datapath_mtu: _Any = None, datapath_l2mtu: _Any = None, datapath_arp: _Any = None, datapath_client_to_client_forwarding: _Any = None, datapath_bridge: _Any = None, datapath_bridge_cost: _Any = None, datapath_bridge_horizon: _Any = None, datapath_openflow_switch: _Any = None, datapath_local_forwarding: _Any = None, datapath_vlan_mode: _Any = None, datapath_vlan_id: _Any = None, datapath_interface_list: _Any = None, channel_frequency: _Any = None, channel_secondary_frequency: _Any = None, channel_control_channel_width: _Any = None, channel_band: _Any = None, channel_extension_channel: _Any = None, channel_tx_power: _Any = None, channel_save_selected: _Any = None, channel_reselect_interval: _Any = None, channel_skip_dfs_channels: _Any = None, rates_basic: _Any = None, rates_supported: _Any = None, rates_ht_basic_mcs: _Any = None, rates_ht_supported_mcs: _Any = None, rates_vht_basic_mcs: _Any = None, rates_vht_supported_mcs: _Any = None, **kwargs: _Any) -> _Any:
     """Invoke ``/caps-man/configuration/comment``.
 
     Positional arguments are passed as unnamed parameters, keyword
     arguments as named parameters. Python-friendly names such as
     ``src_address`` map back to RouterOS names like ``src-address``.
     Booleans render as ``yes``/``no``; switches render as bare flags.
+    Arguments left as ``None`` are omitted from the command.
+
+    Use ``func.bind(...)`` to create a closure with preset arguments.
     """
-    return invoke(__routeros_path__, *args, **kwargs)
+    return _invoke(__routeros_path__, *args, name=name, security=security, datapath=datapath, channel=channel, rates=rates, mode=mode, ssid=ssid, hide_ssid=hide_ssid, max_sta_count=max_sta_count, multicast_helper=multicast_helper, tx_chains=tx_chains, rx_chains=rx_chains, guard_interval=guard_interval, country=country, installation=installation, load_balancing_group=load_balancing_group, distance=distance, hw_retries=hw_retries, hw_protection_mode=hw_protection_mode, hw_protection_threshold=hw_protection_threshold, frame_lifetime=frame_lifetime, disconnect_timeout=disconnect_timeout, keepalive_frames=keepalive_frames, security_authentication_types=security_authentication_types, security_encryption=security_encryption, security_group_encryption=security_group_encryption, security_group_key_update=security_group_key_update, security_passphrase=security_passphrase, security_eap_methods=security_eap_methods, security_eap_radius_accounting=security_eap_radius_accounting, security_tls_mode=security_tls_mode, security_tls_certificate=security_tls_certificate, security_disable_pmkid=security_disable_pmkid, datapath_mtu=datapath_mtu, datapath_l2mtu=datapath_l2mtu, datapath_arp=datapath_arp, datapath_client_to_client_forwarding=datapath_client_to_client_forwarding, datapath_bridge=datapath_bridge, datapath_bridge_cost=datapath_bridge_cost, datapath_bridge_horizon=datapath_bridge_horizon, datapath_openflow_switch=datapath_openflow_switch, datapath_local_forwarding=datapath_local_forwarding, datapath_vlan_mode=datapath_vlan_mode, datapath_vlan_id=datapath_vlan_id, datapath_interface_list=datapath_interface_list, channel_frequency=channel_frequency, channel_secondary_frequency=channel_secondary_frequency, channel_control_channel_width=channel_control_channel_width, channel_band=channel_band, channel_extension_channel=channel_extension_channel, channel_tx_power=channel_tx_power, channel_save_selected=channel_save_selected, channel_reselect_interval=channel_reselect_interval, channel_skip_dfs_channels=channel_skip_dfs_channels, rates_basic=rates_basic, rates_supported=rates_supported, rates_ht_basic_mcs=rates_ht_basic_mcs, rates_ht_supported_mcs=rates_ht_supported_mcs, rates_vht_basic_mcs=rates_vht_basic_mcs, rates_vht_supported_mcs=rates_vht_supported_mcs, **kwargs)

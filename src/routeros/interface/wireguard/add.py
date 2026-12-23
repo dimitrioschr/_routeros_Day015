@@ -2,20 +2,24 @@
 
 Built-in ``add`` verb for menu ``/interface/wireguard``.
 """
-from typing import Any
+from typing import Any as _Any
 
-from routeros._runtime import invoke
+from routeros._runtime import command as _command, invoke as _invoke
 
 __routeros_path__ = 'interface/wireguard/add'
 __all__ = ['add']
 
 
-def add(*args: Any, **kwargs: Any) -> Any:
+@_command(__routeros_path__)
+def add(*args: _Any, name: _Any = None, mtu: _Any = None, listen_port: _Any = None, private_key: _Any = None, vrf: _Any = None, public_key: _Any = None, **kwargs: _Any) -> _Any:
     """Invoke ``/interface/wireguard/add``.
 
     Positional arguments are passed as unnamed parameters, keyword
     arguments as named parameters. Python-friendly names such as
     ``src_address`` map back to RouterOS names like ``src-address``.
     Booleans render as ``yes``/``no``; switches render as bare flags.
+    Arguments left as ``None`` are omitted from the command.
+
+    Use ``func.bind(...)`` to create a closure with preset arguments.
     """
-    return invoke(__routeros_path__, *args, **kwargs)
+    return _invoke(__routeros_path__, *args, name=name, mtu=mtu, listen_port=listen_port, private_key=private_key, vrf=vrf, public_key=public_key, **kwargs)

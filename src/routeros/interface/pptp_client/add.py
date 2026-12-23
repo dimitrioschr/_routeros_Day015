@@ -2,20 +2,24 @@
 
 Built-in ``add`` verb for menu ``/interface/pptp-client``.
 """
-from typing import Any
+from typing import Any as _Any
 
-from routeros._runtime import invoke
+from routeros._runtime import command as _command, invoke as _invoke
 
 __routeros_path__ = 'interface/pptp-client/add'
 __all__ = ['add']
 
 
-def add(*args: Any, **kwargs: Any) -> Any:
+@_command(__routeros_path__)
+def add(*args: _Any, name: _Any = None, max_mtu: _Any = None, max_mru: _Any = None, mrru: _Any = None, connect_to: _Any = None, user: _Any = None, password: _Any = None, profile: _Any = None, keepalive_timeout: _Any = None, use_peer_dns: _Any = None, add_default_route: _Any = None, default_route_distance: _Any = None, dial_on_demand: _Any = None, allow: _Any = None, **kwargs: _Any) -> _Any:
     """Invoke ``/interface/pptp-client/add``.
 
     Positional arguments are passed as unnamed parameters, keyword
     arguments as named parameters. Python-friendly names such as
     ``src_address`` map back to RouterOS names like ``src-address``.
     Booleans render as ``yes``/``no``; switches render as bare flags.
+    Arguments left as ``None`` are omitted from the command.
+
+    Use ``func.bind(...)`` to create a closure with preset arguments.
     """
-    return invoke(__routeros_path__, *args, **kwargs)
+    return _invoke(__routeros_path__, *args, name=name, max_mtu=max_mtu, max_mru=max_mru, mrru=mrru, connect_to=connect_to, user=user, password=password, profile=profile, keepalive_timeout=keepalive_timeout, use_peer_dns=use_peer_dns, add_default_route=add_default_route, default_route_distance=default_route_distance, dial_on_demand=dial_on_demand, allow=allow, **kwargs)

@@ -2,20 +2,24 @@
 
 Export public key to file from one of the existing private keys.
 """
-from typing import Any
+from typing import Any as _Any
 
-from routeros._runtime import invoke
+from routeros._runtime import command as _command, invoke as _invoke
 
 __routeros_path__ = 'ip/ipsec/key/rsa/export-pub-key'
 __all__ = ['export_pub_key']
 
 
-def export_pub_key(*args: Any, **kwargs: Any) -> Any:
+@_command(__routeros_path__)
+def export_pub_key(*args: _Any, key: _Any = None, file_name: _Any = None, **kwargs: _Any) -> _Any:
     """Invoke ``/ip/ipsec/key/rsa/export-pub-key``.
 
     Positional arguments are passed as unnamed parameters, keyword
     arguments as named parameters. Python-friendly names such as
     ``src_address`` map back to RouterOS names like ``src-address``.
     Booleans render as ``yes``/``no``; switches render as bare flags.
+    Arguments left as ``None`` are omitted from the command.
+
+    Use ``func.bind(...)`` to create a closure with preset arguments.
     """
-    return invoke(__routeros_path__, *args, **kwargs)
+    return _invoke(__routeros_path__, *args, key=key, file_name=file_name, **kwargs)

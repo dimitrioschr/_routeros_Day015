@@ -49,7 +49,9 @@ BUILTIN_VERBS = (
 
 _RUNTIME_EXPORTS = (
     "Command",
+    "bind",
     "clear_executor",
+    "command",
     "get_executor",
     "invoke",
     "resolve",
@@ -115,29 +117,42 @@ def write_file(path: Path, text: str) -> None:
     path.write_text(text, encoding="utf-8")
 
 
-def render_command_module(func_name: str, cli_path: str, description: str) -> str:
+def render_command_module(
+    func_name: str,
+    cli_path: str,
+    description: str,
+    params: list[str] | None = None,
+) -> str:
     title = f"RouterOS CLI command ``/{cli_path}``."
     doc = f"{title}\n\n{description}" if description else title
+    params = params or []
+    signature = "".join(f", {name}: _Any = None" for name in params)
+    forwarded = "".join(f", {name}={name}" for name in params)
+    call = f"return _invoke(__routeros_path__, *args{forwarded}, **kwargs)"
     return "\n".join(
         [
             make_docstring(doc),
-            "from typing import Any",
+            "from typing import Any as _Any",
             "",
-            "from routeros._runtime import invoke",
+            "from routeros._runtime import command as _command, invoke as _invoke",
             "",
             f"__routeros_path__ = {cli_path!r}",
             f"__all__ = [{func_name!r}]",
             "",
             "",
-            f"def {func_name}(*args: Any, **kwargs: Any) -> Any:",
+            "@_command(__routeros_path__)",
+            f"def {func_name}(*args: _Any{signature}, **kwargs: _Any) -> _Any:",
             f'    """Invoke ``/{cli_path}``.',
             "",
             "    Positional arguments are passed as unnamed parameters, keyword",
             "    arguments as named parameters. Python-friendly names such as",
             "    ``src_address`` map back to RouterOS names like ``src-address``.",
             "    Booleans render as ``yes``/``no``; switches render as bare flags.",
+            "    Arguments left as ``None`` are omitted from the command.",
+            "",
+            "    Use ``func.bind(...)`` to create a closure with preset arguments.",
             '    """',
-            "    return invoke(__routeros_path__, *args, **kwargs)",
+            f"    {call}",
             "",
         ]
     )
@@ -217,7 +232,9 @@ def render_root_init(all_names: list[str], command_names: list[str]) -> str:
             "",
             "from ._runtime import (",
             "    Command,",
+            "    bind,",
             "    clear_executor,",
+            "    command,",
             "    get_executor,",
             "    invoke,",
             "    resolve,",
@@ -327,9 +344,13 @@ class Generator:
             elif kind == "command":
                 fn = sanitize_identifier(child_name)
                 cli_path = child["path"]
+                args = child.get("arguments") or node.get("arguments") or []
+                params = list(build_arg_maps(args)[0])
                 write_file(
                     pkg_dir / f"{fn}.py",
-                    render_command_module(fn, cli_path, child.get("description", "")),
+                    render_command_module(
+                        fn, cli_path, child.get("description", ""), params
+                    ),
                 )
                 names.append(fn)
                 command_names.append(fn)
@@ -338,6 +359,7 @@ class Generator:
 
         # Common built-in verbs apply to real menu pages (not namespace nodes).
         if node.get("type") is not None:
+            menu_params = list(build_arg_maps(node.get("arguments") or [])[0])
             for verb in BUILTIN_VERBS:
                 if verb in existing:
                     continue
@@ -348,6 +370,7 @@ class Generator:
                         verb,
                         full_path,
                         f"Built-in ``{verb}`` verb for menu ``/{node['path']}``.",
+                        menu_params,
                     ),
                 )
                 names.append(verb)
@@ -365,9 +388,12 @@ class Generator:
 
     def write_root_command(self, node: dict, parent_dir: Path) -> str:
         fn = sanitize_identifier(node["name"])
+        params = list(build_arg_maps(node.get("arguments") or [])[0])
         write_file(
             parent_dir / f"{fn}.py",
-            render_command_module(fn, node["path"], node.get("description", "")),
+            render_command_module(
+                fn, node["path"], node.get("description", ""), params
+            ),
         )
         self.counts["root_commands"] += 1
         return fn
@@ -392,13 +418,17 @@ class Generator:
                 existing.add(fn)
 
         # Built-in verbs are also available at the root console menu.
+        root_params = list(build_arg_maps(self.tree.get("arguments") or [])[0])
         for verb in BUILTIN_VERBS:
             if verb in existing:
                 continue
             write_file(
                 PKG_DIR / f"{verb}.py",
                 render_command_module(
-                    verb, verb, f"Built-in ``{verb}`` verb for the root menu."
+                    verb,
+                    verb,
+                    f"Built-in ``{verb}`` verb for the root menu.",
+                    root_params,
                 ),
             )
             names.append(verb)
@@ -409,6 +439,15 @@ class Generator:
         write_file(PKG_DIR / "__init__.py", render_root_init(names, command_names))
 
 
+def _force_remove(func, path, exc_info):
+    """Clear the read-only bit Windows may keep on generated files."""
+    import os
+    import stat
+
+    os.chmod(path, stat.S_IWRITE)
+    func(path)
+
+
 def clean_generated() -> None:
     if not PKG_DIR.exists():
         PKG_DIR.mkdir(parents=True)
@@ -417,7 +456,7 @@ def clean_generated() -> None:
         if entry.name == RUNTIME_FILE.name:
             continue
         if entry.is_dir():
-            shutil.rmtree(entry)
+            shutil.rmtree(entry, onerror=_force_remove)
         else:
             entry.unlink()
 
